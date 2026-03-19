@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koll Bros Annual Surf Trip</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(to bottom, #e0f7ff 0%, #ffffff 100%);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            min-height: 400px;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4)),
+                        url('https://images.unsplash.com/photo-1502933691298-84fc14542831?w=1600&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0,50 Q300,100 600,50 T1200,50 L1200,100 L0,100 Z" fill="%23ffffff"/></svg>') bottom/cover no-repeat;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Event Details Section */
+        .event-details {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 150, 200, 0.15);
+            border: 3px solid #00a8cc;
+        }
+
+        .event-details h2 {
+            color: #0077b6;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            border-bottom: 3px solid #00a8cc;
+            padding-bottom: 0.5rem;
+        }
+
+        .event-info {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, #e0f7ff 0%, #f0fbff 100%);
+            border-radius: 8px;
+            border-left: 4px solid #0096c7;
+        }
+
+        .info-item strong {
+            color: #0077b6;
+            margin-right: 0.5rem;
+            min-width: 80px;
+        }
+
+        /* Registration Form */
+        .registration-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 150, 200, 0.15);
+            border: 3px solid #00a8cc;
+        }
+
+        .registration-section h2 {
+            color: #0077b6;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            border-bottom: 3px solid #00a8cc;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #0077b6;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #90e0ef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background: #f8fcff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0096c7;
+            box-shadow: 0 0 0 3px rgba(0, 150, 199, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Radio Buttons for "Are you a kook?" */
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .radio-option input[type="radio"] {
+            width: auto;
+            margin: 0;
+        }
+
+        /* Destination Ranking */
+        .ranking-section {
+            margin-bottom: 2rem;
+        }
+
+        .ranking-instructions {
+            background: linear-gradient(135deg, #fff4e0 0%, #fff9f0 100%);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #ff9500;
+            color: #c05000;
+            font-weight: 500;
+        }
+
+        .destinations-list {
+            list-style: none;
+        }
+
+        .destination-item {
+            background: linear-gradient(135deg, #caf0f8 0%, #e0f7ff 100%);
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.75rem;
+            border-radius: 8px;
+            cursor: move;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 2px solid #90e0ef;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .destination-item:hover {
+            background: linear-gradient(135deg, #90e0ef 0%, #caf0f8 100%);
+            box-shadow: 0 4px 12px rgba(0, 150, 199, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .destination-item.dragging {
+            opacity: 0.5;
+            transform: scale(0.98);
+        }
+
+        .destination-item.drag-over {
+            border: 2px dashed #0077b6;
+            background: #ffffff;
+        }
+
+        .rank-number {
+            background: #0077b6;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .destination-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #023e8a;
+            flex-grow: 1;
+        }
+
+        .drag-handle {
+            color: #0096c7;
+            font-size: 1.5rem;
+            opacity: 0.5;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #0077b6 0%, #00a8cc 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 119, 182, 0.3);
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #005f8f 0%, #0096c7 100%);
+            box-shadow: 0 6px 20px rgba(0, 119, 182, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #d4edda 0%, #e8f5e9 100%);
+            color: #155724;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            border: 2px solid #28a745;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        /* Audio Control Button */
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #0077b6 0%, #00a8cc 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 119, 182, 0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .audio-control:hover {
+            background: linear-gradient(135deg, #005f8f 0%, #0096c7 100%);
+            box-shadow: 0 6px 20px rgba(0, 119, 182, 0.5);
+            transform: scale(1.1);
+        }
+
+        .audio-control.playing {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(0, 119, 182, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 25px rgba(0, 168, 204, 0.6);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .event-details,
+            .registration-section {
+                padding: 1.5rem;
+            }
+
+            .radio-group {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="backgroundMusic" loop autoplay muted>
+        <source src="https://cdn.pixabay.com/audio/2022/05/13/audio_103019fe46.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <!-- Audio Control Button -->
+    <button id="audioControl" class="audio-control" title="Play/Pause Music">
+        🔇
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Koll Bros Annual Surf Trip</h1>
+        <p>It's back baby!</p>
+    </section>
+
+    <div class="container">
+        <!-- Event Details -->
+        <section class="event-details">
+            <h2>Trip Details</h2>
+            <div class="event-info">
+                <div class="info-item">
+                    <strong>When:</strong>
+                    <span>This Summer or this Fall</span>
+                </div>
+                <div class="info-item">
+                    <strong>Mission:</strong>
+                    <span>Let's get our stoke back and kook it up on someone else's wave</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Form -->
+        <section class="registration-section">
+            <h2>Register for the Trip</h2>
+            <form id="registrationForm">
+                <!-- Name -->
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="Your full name">
+                </div>
+
+                <!-- Experience Level -->
+                <div class="form-group">
+                    <label for="experience">Surfing Experience Level *</label>
+                    <select id="experience" name="experience" required>
+                        <option value="">Select your level</option>
+                        <option value="beginner">Beginner - Still learning the basics</option>
+                        <option value="intermediate">Intermediate - Can catch waves consistently</option>
+                        <option value="advanced">Advanced - Comfortable in various conditions</option>
+                        <option value="pro">Pro - Ripping like Kelly Slater</option>
+                    </select>
+                </div>
+
+                <!-- Are you a kook? -->
+                <div class="form-group">
+                    <label>Are you a kook? *</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="kookYes" name="kook" value="yes" required>
+                            <label for="kookYes" style="margin: 0; font-weight: normal;">Yes</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="kookNo" name="kook" value="no" required>
+                            <label for="kookNo" style="margin: 0; font-weight: normal;">No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dietary Restrictions -->
+                <div class="form-group">
+                    <label for="dietary">Dietary Restrictions</label>
+                    <input type="text" id="dietary" name="dietary" placeholder="Any allergies or dietary preferences?">
+                </div>
+
+                <!-- Destination Ranking -->
+                <div class="ranking-section">
+                    <div class="form-group">
+                        <label>Rank Your Destination Preferences *</label>
+                        <div class="ranking-instructions">
+                            Drag and drop to rank destinations from most preferred (#1) to least preferred (#5)
+                        </div>
+                        <ul id="destinationsList" class="destinations-list">
+                            <li class="destination-item" draggable="true" data-destination="Mexico">
+                                <span class="rank-number">1</span>
+                                <span class="destination-name">Mexico</span>
+                                <span class="drag-handle">☰</span>
+                            </li>
+                            <li class="destination-item" draggable="true" data-destination="Panama">
+                                <span class="rank-number">2</span>
+                                <span class="destination-name">Panama</span>
+                                <span class="drag-handle">☰</span>
+                            </li>
+                            <li class="destination-item" draggable="true" data-destination="Puerto Rico">
+                                <span class="rank-number">3</span>
+                                <span class="destination-name">Puerto Rico</span>
+                                <span class="drag-handle">☰</span>
+                            </li>
+                            <li class="destination-item" draggable="true" data-destination="Costa Rica">
+                                <span class="rank-number">4</span>
+                                <span class="destination-name">Costa Rica</span>
+                                <span class="drag-handle">☰</span>
+                            </li>
+                            <li class="destination-item" draggable="true" data-destination="Baja">
+                                <span class="rank-number">5</span>
+                                <span class="destination-name">Baja</span>
+                                <span class="drag-handle">☰</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Comments/Notes -->
+                <div class="form-group">
+                    <label for="comments">Comments/Notes</label>
+                    <textarea id="comments" name="comments" placeholder="Anything else you want us to know?"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">Submit Registration</button>
+
+                <!-- Success Message -->
+                <div id="successMessage" class="success-message">
+                    Registration submitted successfully! We'll see you on the waves!
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        // Background Music Control
+        const audio = document.getElementById('backgroundMusic');
+        const audioControl = document.getElementById('audioControl');
+        
+        // Unmute and play on first user interaction
+        let hasStarted = false;
+        
+        function startMusic() {
+            if (!hasStarted) {
+                audio.muted = false;
+                audio.play().then(function() {
+                    audioControl.textContent = '🎵';
+                    audioControl.classList.add('playing');
+                    hasStarted = true;
+                }).catch(function(error) {
+                    console.log('Audio playback failed:', error);
+                });
+            }
+        }
+        
+        // Try to start music on any user interaction
+        document.addEventListener('click', startMusic, { once: true });
+        document.addEventListener('keydown', startMusic, { once: true });
+        document.addEventListener('scroll', startMusic, { once: true });
+
+        audioControl.addEventListener('click', function(e) {
+            e.stopPropagation(); // Prevent triggering startMusic
+            
+            if (audio.paused) {
+                audio.muted = false;
+                audio.play();
+                audioControl.textContent = '🎵';
+                audioControl.classList.add('playing');
+            } else {
+                audio.pause();
+                audioControl.textContent = '🔇';
+                audioControl.classList.remove('playing');
+            }
+        });
+
+        // Drag and Drop Functionality
+        let draggedItem = null;
+
+        const items = document.querySelectorAll('.destination-item');
+        
+        items.forEach(item => {
+            item.addEventListener('dragstart', handleDragStart);
+            item.addEventListener('dragend', handleDragEnd);
+            item.addEventListener('dragover', handleDragOver);
+            item.addEventListener('drop', handleDrop);
+            item.addEventListener('dragenter', handleDragEnter);
+            item.addEventListener('dragleave', handleDragLeave);
+        });
+
+        function handleDragStart(e) {
+            draggedItem = this;
+            this.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/html', this.innerHTML);
+        }
+
+        function handleDragEnd(e) {
+            this.classList.remove('dragging');
+            items.forEach(item => item.classList.remove('drag-over'));
+            updateRankNumbers();
+        }
+
+        function handleDragOver(e) {
+            if (e.preventDefault) {
+                e.preventDefault();
+            }
+            e.dataTransfer.dropEffect = 'move';
+            return false;
+        }
+
+        function handleDragEnter(e) {
+            if (this !== draggedItem) {
+                this.classList.add('drag-over');
+            }
+        }
+
+        function handleDragLeave(e) {
+            this.classList.remove('drag-over');
+        }
+
+        function handleDrop(e) {
+            if (e.stopPropagation) {
+                e.stopPropagation();
+            }
+
+            if (draggedItem !== this) {
+                const list = document.getElementById('destinationsList');
+                const allItems = [...list.querySelectorAll('.destination-item')];
+                const draggedIndex = allItems.indexOf(draggedItem);
+                const targetIndex = allItems.indexOf(this);
+
+                if (draggedIndex < targetIndex) {
+                    this.parentNode.insertBefore(draggedItem, this.nextSibling);
+                } else {
+                    this.parentNode.insertBefore(draggedItem, this);
+                }
+            }
+
+            return false;
+        }
+
+        function updateRankNumbers() {
+            const items = document.querySelectorAll('.destination-item');
+            items.forEach((item, index) => {
+                item.querySelector('.rank-number').textContent = index + 1;
+            });
+        }
+
+        // Form Submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Collect form data
+            const formData = {
+                name: document.getElementById('name').value,
+                experience: document.getElementById('experience').value,
+                kook: document.querySelector('input[name="kook"]:checked').value,
+                dietary: document.getElementById('dietary').value,
+                comments: document.getElementById('comments').value,
+                destinationRanking: getDestinationRanking(),
+                submittedAt: new Date().toISOString()
+            };
+
+            // Save to localStorage
+            saveRegistration(formData);
+
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+
+            // Reset form
+            this.reset();
+            resetDestinationOrder();
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        function getDestinationRanking() {
+            const items = document.querySelectorAll('.destination-item');
+            const ranking = [];
+            items.forEach((item, index) => {
+                ranking.push({
+                    rank: index + 1,
+                    destination: item.getAttribute('data-destination')
+                });
+            });
+            return ranking;
+        }
+
+        function saveRegistration(data) {
+            // Get existing registrations
+            let registrations = JSON.parse(localStorage.getItem('surfTripRegistrations') || '[]');
+            
+            // Add new registration
+            registrations.push(data);
+            
+            // Save back to localStorage
+            localStorage.setItem('surfTripRegistrations', JSON.stringify(registrations));
+            
+            console.log('Registration saved:', data);
+            console.log('All registrations:', registrations);
+        }
+
+        function resetDestinationOrder() {
+            const list = document.getElementById('destinationsList');
+            const destinations = ['Mexico', 'Panama', 'Puerto Rico', 'Costa Rica', 'Baja'];
+            
+            list.innerHTML = '';
+            destinations.forEach((dest, index) => {
+                const li = document.createElement('li');
+                li.className = 'destination-item';
+                li.draggable = true;
+                li.setAttribute('data-destination', dest);
+                li.innerHTML = `
+                    <span class="rank-number">${index + 1}</span>
+                    <span class="destination-name">${dest}</span>
+                    <span class="drag-handle">☰</span>
+                `;
+                
+                // Re-attach event listeners
+                li.addEventListener('dragstart', handleDragStart);
+                li.addEventListener('dragend', handleDragEnd);
+                li.addEventListener('dragover', handleDragOver);
+                li.addEventListener('drop', handleDrop);
+                li.addEventListener('dragenter', handleDragEnter);
+                li.addEventListener('dragleave', handleDragLeave);
+                
+                list.appendChild(li);
+            });
+        }
+
+        // Console helper to view all registrations
+        window.viewRegistrations = function() {
+            const registrations = JSON.parse(localStorage.getItem('surfTripRegistrations') || '[]');
+            console.table(registrations);
+            return registrations;
+        };
+
+        console.log('Surf Trip Landing Page loaded! Type viewRegistrations() in console to see all submissions.');
+    </script>
+</body>
+</html>
